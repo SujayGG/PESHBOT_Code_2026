@@ -1,24 +1,24 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import static com.pedropathing.api.Paths.*;
+import com.pedropathing.api.Paths;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.math.Pose;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.teamcode.pedro.AutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Runs the route in {@link AutoPaths}, one path after another.
- *
- * <p>To change the route, replace {@code pedro/AutoPaths.java} — not this file.
- * To do something at a stop (score, intake), fill in {@link #onArrived}.
- *
- * <p>Iterative OpMode: {@code loop()} never waits. Each call it updates the
- * follower and, once the current path is done, starts the next.
- */
+/*Outtake motor*/
+
+
 @Autonomous(name = "Pedro Auto", group = "Competition")
 public class PedroAuto extends OpMode {
 
@@ -26,19 +26,59 @@ public class PedroAuto extends OpMode {
     private List<Path> route;
     private int current = 0;
     private boolean finished = false;
+    private DcMotorEx outTakeSpin;
+    private DcMotorEx outTakeMotor;
+
+    // Define your robot's starting position using the API
+    private final Pose start = PoseFactory.degrees().of(56.8132, 15.7256, 90);
 
     @Override
     public void init() {
-        // Throws with instructions if Pedro hasn't been tuned yet.
-        follower = Constants.create(hardwareMap);
-        route = AutoPaths.build();
 
-        // Pedro can't know where you put the robot. If this doesn't match
-        // reality, every path is off by the same amount.
-        follower.setPose(AutoPaths.START);
+
+        /*Initialize spin and outtake motor*/
+        outTakeSpin = hardwareMap.get(DcMotorEx.class, "outTakeSpin");
+        outTakeSpin.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        outTakeSpin.setTargetPosition(0);
+        outTakeSpin.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        outTakeSpin.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        outTakeMotor = hardwareMap.get(DcMotorEx.class, "outTakeMotor");
+        outTakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        outTakeMotor.setTargetPosition(0);
+        outTakeMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        outTakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+
+        follower = Constants.create(hardwareMap);
+
+        // Build the route directly inside init()
+        route = new ArrayList<>();
+        PoseFactory poseFactory = PoseFactory.degrees();
+        //Check Downloads to edit the path
+        final Pose start = poseFactory.of(56, 8, 90);
+        final Pose path1 = poseFactory.of(71.5907, 7.7789, 0);
+        final Pose point2Start = poseFactory.of(71.5907, 7.7789, 0);
+        final Pose point2 = poseFactory.of(71.1314, 135.5795, 90);
+        final Pose point3Start = poseFactory.of(71.1314, 135.5795, 90);
+        final Pose point3 = poseFactory.of(85.0401, 135.1848, 180);
+        final Pose point4Start = poseFactory.of(85.0401, 135.1848, 180);
+        final Pose point4 = poseFactory.of(136.8491, 39.5246, 180);
+
+        route.add(Paths.line(start, path1).tangent());
+        route.add(Paths.line(path1, point2Start).tangent());
+        route.add(Paths.line(point2Start, point2).tangent());
+        route.add(Paths.line(point2, point3Start).tangent());
+        route.add(Paths.line(point3Start, point3).tangent());
+        route.add(Paths.line(point3, point4Start).tangent());
+        route.add(Paths.line(point4Start, point4).tangent());
+
+
+        // Set the robot's starting pose on the follower
+        follower.setPose(start);
 
         telemetry.addData("Route", "%d paths loaded", route.size());
-        telemetry.addData("Start", AutoPaths.START);
+        telemetry.addData("Start", start);
         telemetry.addLine("Place the robot exactly on its start mark.");
         telemetry.update();
     }
@@ -54,7 +94,7 @@ public class PedroAuto extends OpMode {
 
     @Override
     public void loop() {
-        follower.update();  // every loop — reads odometry, drives the motors
+        follower.update();  // reads odometry, drives the motors
 
         if (!finished && !follower.isBusy()) {
             onArrived(current);
@@ -77,12 +117,40 @@ public class PedroAuto extends OpMode {
         follower.stop();
     }
 
+    public void spinOutTake(double angle, double power){
+        final double ticksSpinOutTake = 537.7;
+        final double spinGearRatio = (100/15); //Ratio from driven gear to drive gear
+        final double spinTicksPerDegree = (ticksSpinOutTake * spinGearRatio);
+
+        int ticksRequired = (int)Math.round(angle * spinTicksPerDegree);
+        outTakeSpin.setTargetPosition(ticksRequired);
+        outTakeSpin.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        outTakeSpin.setPower(power);
+    }
+
+    public void outTake(boolean state){
+        if(state == false){
+            outTakeMotor.setPower(0);
+        }
+        else{
+            outTakeMotor.setPower(1); //Choose between 1 or -1 based
+        }
+    }
+
     /**
      * Called once when path {@code index} (0-based) finishes. Put mechanism
      * actions here — but keep them non-blocking: start the action and return.
-     * Something that takes time needs its own state, not a sleep.
      */
     private void onArrived(int index) {
-        // e.g. if (index == 0) { scorer.release(); }
+        switch (index) {
+            case 0:
+                // e.g. if path 0 finishes
+                break;
+            case 1:
+                // e.g. if path 1 finishes
+                break;
+            default:
+                break;
+        }
     }
 }

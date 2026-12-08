@@ -1,63 +1,49 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import static com.pedropathing.api.Paths.*;
+import com.pedropathing.api.Paths;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.math.Pose;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.paths.Path;
 
-import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
 
-/**
- * Competition TeleOp: field-centric mecanum drive.
- *
- * <p>Left stick moves the robot relative to the FIELD, not to whichever way
- * it happens to be facing — push it away from you and the robot drives away
- * from you. Right stick turns. Hold the right bumper for slow mode, tap back
- * to re-zero the heading if the robot gets knocked around.
- *
- * <p>Wheel names, directions, hub orientation, and speeds all come from
- * {@link org.firstinspires.ftc.teamcode.util.DriveConstants} — fix those
- * there before wondering why this file behaves wrong on your robot.
- */
 @TeleOp(name = "Mecanum TeleOp", group = "Competition")
-public class MecanumTeleOp extends OpMode {
-
-    private MecanumDrive drive;
-    private ElapsedTime loopTimer;
-
-    @Override
-    public void init() {
-        drive = new MecanumDrive(hardwareMap);
-        loopTimer = new ElapsedTime();
-
-        telemetry.addData("Status", "Initialized — press Back any time to reset heading");
-        telemetry.update();
-    }
+public class MecanumTeleOp extends LinearOpMode {
+    private Follower follower;
+    
 
     @Override
-    public void loop() {
-        loopTimer.reset();
+    public void runOpMode() {
+        // 2. Initialize inside runOpMode() using lowercase 'hardwareMap'
+        follower = Constants.create(hardwareMap);
 
-        if (gamepad1.back) {
-            drive.resetHeading();
+        // Or, if your MecanumDrive subsystem already sets up all 4 wheels:
+        // drive = new MecanumDrive(hardwareMap);
+
+        waitForStart();
+
+        while (opModeIsActive()) {
+            double forward = -gamepad1.left_stick_y; //Pushing it forward 
+            double lateral = gamepad1.left_stick_x;
+            double turn = gamepad1.right_stick_x;
+
+            ManualDrive.driveOrHold(
+            follower,
+            forward,
+            lateral,
+            turn
+            );
+            follower.update();
+
+            //Get current location
+            Pose robotPose = follower.pose();
+            telemetry.addData("Robot X", robotPose.x());
+            telemetry.addData("Robot Y", robotPose.y());
+            telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading())); 
         }
-
-        // Pushing a stick forward gives a NEGATIVE y — negate it.
-        double forward = -gamepad1.left_stick_y;
-        double strafe = gamepad1.left_stick_x;
-        double turn = gamepad1.right_stick_x;
-
-        // Small deadzone — worn sticks drift and otherwise creep the robot.
-        if (Math.abs(forward) < 0.05) forward = 0;
-        if (Math.abs(strafe) < 0.05) strafe = 0;
-        if (Math.abs(turn) < 0.05) turn = 0;
-
-        boolean slowMode = gamepad1.right_bumper;
-
-        drive.driveFieldCentric(forward, strafe, turn, slowMode);
-
-        drive.outputTelemetry(telemetry);
-        telemetry.addData("Slow mode", slowMode ? "ON" : "off");
-        telemetry.addData("Loop time (ms)", "%.1f", loopTimer.milliseconds());
-        telemetry.update();
     }
 }

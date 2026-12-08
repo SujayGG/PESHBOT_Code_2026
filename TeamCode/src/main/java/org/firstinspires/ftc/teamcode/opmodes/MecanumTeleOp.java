@@ -31,6 +31,11 @@ public class MecanumTeleOp extends LinearOpMode {
             double lateral = gamepad1.left_stick_x;
             double turn = gamepad1.right_stick_x;
 
+            //Padding for worn out controller sticks
+            if (Math.abs(forward) < 0.05) forward = 0;
+            if (Math.abs(strafe) < 0.05) lateral = 0;
+            if (Math.abs(turn) < 0.05) turn = 0;
+
             ManualDrive.driveOrHold(
             follower,
             forward,

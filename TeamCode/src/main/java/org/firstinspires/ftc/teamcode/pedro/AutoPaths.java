@@ -33,7 +33,6 @@ import java.util.List;
  * </pre>
  *
  * <p>Units: inches, field is 144 × 144. Headings in degrees via {@link #FIELD}.
- * The placeholder route below is a shape to replace, not a BIOBUZZ auto.
  */
 public final class AutoPaths {
 
@@ -44,19 +43,29 @@ public final class AutoPaths {
 
     // ===================== REPLACE FROM HERE ... ============================
 
-    public static final Pose START = FIELD.of(9, 60, 0);
+    // Route from ftc.peshcompsci.org (Ahmad, 2026-12-03). Each path starts
+    // where the previous one ended.
+    //
+    // CHECK BEFORE RUNNING: every point below has its center 7-9" from a wall
+    // (field is 144 x 144). With .tangent() the robot can arrive sideways, so
+    // if half the robot's length OR width is more than that, it will scrape
+    // or hit the wall — pull those points in toward the middle of the field.
 
-    public static final Pose SCORE = FIELD.of(36, 84, 45);
-    public static final Pose PICKUP_CONTROL = FIELD.of(20, 110, 0);
-    public static final Pose PICKUP = FIELD.of(40, 120, 90);
-    public static final Pose PARK = FIELD.of(60, 96, 90);
+    public static final Pose START = FIELD.of(56, 8, 90);
+
+    public static final Pose POINT1 = FIELD.of(71.5907, 7.7789, 0);
+    public static final Pose POINT2 = FIELD.of(71.1314, 135.5795, 90);
+    public static final Pose POINT3 = FIELD.of(85.0401, 135.1848, 180);
+    public static final Pose POINT4 = FIELD.of(136.8491, 39.5246, 180);
 
     public static List<Path> build() {
+        // .tangent(): the robot faces the direction it is driving, so the
+        // headings in the poses above are not used.
         return Arrays.asList(
-                Paths.line(START, SCORE).linear(START, SCORE),
-                Paths.curve(SCORE, PICKUP_CONTROL, PICKUP).linear(SCORE, PICKUP),
-                Paths.line(PICKUP, SCORE).linear(PICKUP, SCORE),
-                Paths.line(SCORE, PARK).linear(SCORE, PARK)
+                Paths.line(START, POINT1).tangent(),   // path 0
+                Paths.line(POINT1, POINT2).tangent(),   // path 1
+                Paths.line(POINT2, POINT3).tangent(),   // path 2
+                Paths.line(POINT3, POINT4).tangent()    // path 3
         );
     }
 

@@ -87,8 +87,17 @@ public class Constants {
         c.offsetUnits.set(DistanceUnit.INCH);
     });
 
-    // THREE_WHEEL_IMU — null until tuned. Paste the Three Wheel + IMU Tuner
-    // output over `null`, then:
+    // THREE_WHEEL_IMU — from the Three Wheel + IMU Tuner (2026-10-06).
+    //
+    // !! RE-RUN THE STRAFE STAGE BEFORE TRUSTING AUTONOMOUS !!
+    // strafeTicksToInches (5.66) is ~3000x forwardTicksToInches (0.0018). Both
+    // pods should read about the same per inch, so the strafe pod (encoder
+    // port of `frontRight`) counted almost nothing during the push. Check its
+    // cable, its port, and that the wheel touches the floor, then re-run the
+    // tuner. Also check leftPodY/rightPodY against a tape measure: they put the
+    // two forward pods only ~1.8" apart.
+    //
+    // To re-tune: paste the tuner output over the whole assignment below, then:
     //   1. rename the pasted `localizerConfig` to `threeWheelIMUConfig`
     //      (the tuner always prints that name; ours is separate so a Pinpoint
     //      config can live alongside it), and
@@ -114,6 +123,8 @@ public class Constants {
         c.rightEncoderDirection.set(Encoder.FORWARD);
         c.strafeEncoderDirection.set(Encoder.FORWARD);
     });
+
+    // ------------------------------------------------------------------------
     // STEP 3 — Path follower. Replace `null` with Foresight Tuner output.
     //
     // Deliberately null until tuned. Every field is a physical measurement of

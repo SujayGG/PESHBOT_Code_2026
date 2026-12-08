@@ -1,0 +1,16 @@
+# Keep line endings consistent no matter whose computer commits.
+# Without this, a Windows editor can silently convert the whole repo to CRLF,
+# which breaks ./gradlew on macOS/Linux ("$'\r': command not found").
+* text=auto eol=lf
+
+# Windows-only scripts keep Windows line endings in the working tree.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binaries: never touch.
+*.jar binary
+*.png binary
+*.PNG binary
+*.wav binary
+*.pdf binary
+*.keystore binary

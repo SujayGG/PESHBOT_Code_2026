@@ -12,6 +12,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import java.util.ArrayList;
+import java.util.List;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,6 +67,26 @@ public class PedroAuto extends OpMode {
         final Pose point4Start = poseFactory.of(85.0401, 135.1848, 180);
         final Pose point4 = poseFactory.of(136.8491, 39.5246, 180);
 
+        //Pose List
+        // Initialize and populate poseList
+        List<Pose> poseList = new ArrayList<>(List.of(
+            start,
+            path1,
+            point2Start,
+            point2,
+            point3Start,
+            point3,
+            point4Start,
+            point4
+        ));
+
+        //For loop to concatenate all objects
+        for (int i = 0; i < poseList.size() - 1; i++) {
+            route.add(Paths.line(poseList.get(i), poseList.get(i + 1)).tangent());
+        }
+
+        //Old Method
+        /* 
         route.add(Paths.line(start, path1).tangent());
         route.add(Paths.line(path1, point2Start).tangent());
         route.add(Paths.line(point2Start, point2).tangent());
@@ -72,6 +94,7 @@ public class PedroAuto extends OpMode {
         route.add(Paths.line(point3Start, point3).tangent());
         route.add(Paths.line(point3, point4Start).tangent());
         route.add(Paths.line(point4Start, point4).tangent());
+        */
 
 
         // Set the robot's starting pose on the follower

@@ -67,13 +67,13 @@ public class PedroAuto extends OpMode {
 
         //Pose List
         // Initialize and populate poseList
-        List<Pose> poseList = new ArrayList<>(List.of(
+        List<Pose> autonB1 = new ArrayList<>(List.of(
             start, startToShoot, shootToIntermediate, intermediateToParkStart, intermediateToPark
         ));
 
         //For loop to concatenate all objects
-        for (int i = 0; i < poseList.size() - 1; i++) {
-            route.add(Paths.line(poseList.get(i), poseList.get(i + 1)).tangent());
+        for (int i = 0; i < autonB1.size() - 1; i++) {
+            route.add(Paths.line(autonB1.get(i), autonB1.get(i + 1)).tangent());
         }
 
         //Old Method

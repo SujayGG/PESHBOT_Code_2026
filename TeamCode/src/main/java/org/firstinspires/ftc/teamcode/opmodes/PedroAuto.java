@@ -58,26 +58,17 @@ public class PedroAuto extends OpMode {
         route = new ArrayList<>();
         PoseFactory poseFactory = PoseFactory.degrees();
         //Check Downloads to edit the path
-        final Pose start = poseFactory.of(56, 8, 90);
-        final Pose path1 = poseFactory.of(71.5907, 7.7789, 0);
-        final Pose point2Start = poseFactory.of(71.5907, 7.7789, 0);
-        final Pose point2 = poseFactory.of(71.1314, 135.5795, 90);
-        final Pose point3Start = poseFactory.of(71.1314, 135.5795, 90);
-        final Pose point3 = poseFactory.of(85.0401, 135.1848, 180);
-        final Pose point4Start = poseFactory.of(85.0401, 135.1848, 180);
-        final Pose point4 = poseFactory.of(136.8491, 39.5246, 180);
+        private final Pose start = poseFactory.of(133.0679, 131.8517, 180);
+        private final Pose startToShoot = poseFactory.of(82.7336, 132.2827, 270);
+        private final Pose shootToIntermediateStart = poseFactory.of(82.7336, 132.2827, 180);
+        private final Pose shootToIntermediate = poseFactory.of(120.9284, 105.3088, 270);
+        private final Pose intermediateToParkStart = poseFactory.of(120.9284, 105.3088, 270);
+        private final Pose intermediateToPark = poseFactory.of(132.6678, 34.5409, 270);
 
         //Pose List
         // Initialize and populate poseList
         List<Pose> poseList = new ArrayList<>(List.of(
-            start,
-            path1,
-            point2Start,
-            point2,
-            point3Start,
-            point3,
-            point4Start,
-            point4
+            start, startToShoot, shootToIntermediate, intermediateToParkStart, intermediateToPark
         ));
 
         //For loop to concatenate all objects

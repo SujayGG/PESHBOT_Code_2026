@@ -65,27 +65,27 @@ public class PedroAuto extends OpMode {
         private final Pose intermediateToParkStart = poseFactory.of(120.9284, 105.3088, 270);
         private final Pose intermediateToPark = poseFactory.of(132.6678, 34.5409, 270);
 
-        //Pose List
-        // Initialize and populate poseList
+        
+
+        //For loop to concatenate all objects
+        /*
         List<Pose> autonBF = new ArrayList<>(List.of(
             start, startToShoot, shootToIntermediate, intermediateToParkStart, intermediateToPark
         ));
-
-        //For loop to concatenate all objects
         for (int i = 0; i < autonB1.size() - 1; i++) {
             route.add(Paths.line(autonBF.get(i), autonBF.get(i + 1)).tangent());
         }
+        */
 
         //Old Method
-        /* 
-        route.add(Paths.line(start, path1).tangent());
-        route.add(Paths.line(path1, point2Start).tangent());
-        route.add(Paths.line(point2Start, point2).tangent());
-        route.add(Paths.line(point2, point3Start).tangent());
-        route.add(Paths.line(point3Start, point3).tangent());
-        route.add(Paths.line(point3, point4Start).tangent());
-        route.add(Paths.line(point4Start, point4).tangent());
-        */
+        //Go to shoot position
+        route.add(Paths.line(start, startToShoot).tangent());
+        //Shoot here
+
+        //Going to Park
+        route.add(Paths.line(startToShoot, shootToIntermediateStart).tangent());
+        route.add(Paths.line(shootToIntermediate, intermediateToParkStart).tangent());
+        route.add(Paths.line(intermediateToParkStart, intermediateToPark).tangent());
 
 
         // Set the robot's starting pose on the follower

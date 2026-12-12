@@ -57,13 +57,24 @@ public class PedroAuto extends OpMode {
         // Build the route directly inside init()
         route = new ArrayList<>();
         PoseFactory poseFactory = PoseFactory.degrees();
-        //Check Downloads to edit the path
+        
+
+        //BLUE Far Configuration
         private final Pose start = poseFactory.of(133.0679, 131.8517, 180);
         private final Pose startToShoot = poseFactory.of(82.7336, 132.2827, 270);
         private final Pose shootToIntermediateStart = poseFactory.of(82.7336, 132.2827, 180);
         private final Pose shootToIntermediate = poseFactory.of(120.9284, 105.3088, 270);
         private final Pose intermediateToParkStart = poseFactory.of(120.9284, 105.3088, 270);
         private final Pose intermediateToPark = poseFactory.of(132.6678, 34.5409, 270);
+
+        //BLUE Close Configuration
+        private final Pose start = poseFactory.of(140.7956, 75.8782, 180);
+        private final Pose startToIntermediate = poseFactory.of(81.4804, 17.4118, 90);
+        private final Pose intermediateToShootStart = poseFactory.of(81.4804, 17.4118, 90);
+        private final Pose intermediateToShoot = poseFactory.of(82.1132, 8.6565, 90);
+        private final Pose shootToIntermediateStart = poseFactory.of(82.1132, 8.6565, 90);
+        private final Pose shootToIntermediate = poseFactory.of(83.3868, 33.4922, 90);
+        private final Pose intermediateToPark = poseFactory.of(135.541, 35.4472, -177.8533);
 
         
 

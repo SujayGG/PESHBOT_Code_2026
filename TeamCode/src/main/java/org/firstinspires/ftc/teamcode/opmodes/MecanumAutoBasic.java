@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.util.DriveConstants;
  * Pedro Pathing 3 is for (see docs/guides/02-odometry-pedro-pathing.md).
  *
  * <p>This file runs — the distances below are placeholders. Read through it,
- * then change the numbers in {@code runOpMode()} to match your actual field
+ * then change the numbers in {@code runOpMode()} to match your actual field55
  * plan. Measure against the real BIOBUZZ field; don't guess.
  *
  * <p>Every move here follows the same shape: tell the subsystem to start,
@@ -47,10 +47,10 @@ public class MecanumAutoBasic extends LinearOpMode {
         // these numbers were picked to demonstrate the pattern, not to score.
         // ====================================================================
 
-        driveInches(24, 3.0);          // drive forward 24"
-        strafeInches(12, 3.0);         // strafe right 12"
-        turnToHeading(90, 2.0);        // turn to face 90° (left of start)
-        driveInches(12, 3.0);          // drive forward another 12"
+        driveInches(10, 1.0);          // drive forward 24"
+        strafeInches(5, 2.0);         // strafe right 12"
+        turnToHeading(180, 2.0);        // turn to face 90° (left of start)
+        driveInches(5, 2.0);          // drive forward another 12"
 
         // Park — replace with wherever your actual parking zone is.
         strafeInches(-12, 3.0);

@@ -47,8 +47,8 @@ public class PedroAuto extends OpMode {
 
         outTakeMotor = hardwareMap.get(DcMotorEx.class, "outTakeMotor");
         outTakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        outTakeMotor.setTargetPosition(0);
-        outTakeMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        // Shooter is a flywheel: run on raw power. (RUN_TO_POSITION with target 0 would never spin it.)
+        outTakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         outTakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
@@ -131,7 +131,17 @@ public class PedroAuto extends OpMode {
 
         telemetry.addData("Path", finished ? "done" : (current + 1) + " / " + route.size());
         telemetry.addData("Progress", "%.0f%%", follower.completion() * 100);
-        telemetry.addData("Pose", follower.pose());
+        com.pedropathing.math.Pose pose = follower.pose();
+        com.pedropathing.math.Velocity vel = follower.velocity();
+        telemetry.addData("Pose x/y (in)", "%.1f / %.1f", pose.x(), pose.y());
+        telemetry.addData("Heading (deg)", "%.1f", Math.toDegrees(pose.heading()));
+        telemetry.addData("Robot speed (in/s)", "%.1f (vx %.1f, vy %.1f)",
+                Math.hypot(vel.vx, vel.vy), vel.vx, vel.vy);
+        telemetry.addData("Distance to end (in)", "%.1f", follower.distanceToEndpoint());
+        telemetry.addData("Spin (outTakeSpin)", "pos %d -> target %d | %.0f ticks/s",
+                outTakeSpin.getCurrentPosition(), outTakeSpin.getTargetPosition(), outTakeSpin.getVelocity());
+        telemetry.addData("Shooter (outTakeMotor)", "pwr %.2f | pos %d | %.0f ticks/s",
+                outTakeMotor.getPower(), outTakeMotor.getCurrentPosition(), outTakeMotor.getVelocity());
         telemetry.update();
     }
 
@@ -142,7 +152,7 @@ public class PedroAuto extends OpMode {
 
     public void spinOutTake(double angle, double power){
         final double ticksSpinOutTake = 537.7;
-        final double spinGearRatio = (100/15); //Ratio from driven gear to drive gear
+        final double spinGearRatio = (100.0 / 15.0); // Ratio from driven gear to drive gear (100t / 15t)
         final double spinTicksPerDegree = (ticksSpinOutTake * spinGearRatio);
 
         int ticksRequired = (int)Math.round(angle * spinTicksPerDegree);

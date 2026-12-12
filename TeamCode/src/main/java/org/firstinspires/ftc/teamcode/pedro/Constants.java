@@ -105,9 +105,11 @@ public class Constants {
     //      localizers) and RevHubOrientationOnRobot (com.qualcomm.hardware.rev)
     //      — Alt+Enter on each red name.
     public static ThreeWheelIMUConfig threeWheelIMUConfig = new ThreeWheelIMUConfig(c -> {
-        c.leftEncoderName.set("backLeft");
-        c.rightEncoderName.set("backRight");
-        c.strafeEncoderName.set("frontRight");
+        // Pods plug into the drive motors' encoder ports (Control Hub):
+        // port 0 frontRight, 1 backRight, 2 frontLeft, 3 backLeft.
+        c.leftEncoderName.set("backRight");    // left pod, port 1
+        c.rightEncoderName.set("frontRight");  // right pod, port 0
+        c.strafeEncoderName.set("backLeft");   // middle pod, port 3
         c.imuName.set("imu");
         c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
                 RevHubOrientationOnRobot.LogoFacingDirection.UP,

@@ -57,44 +57,46 @@ public class PedroAuto extends OpMode {
         // Build the route directly inside init()
         route = new ArrayList<>();
         PoseFactory poseFactory = PoseFactory.degrees();
-        //Check Downloads to edit the path
-        final Pose start = poseFactory.of(56, 8, 90);
-        final Pose path1 = poseFactory.of(71.5907, 7.7789, 0);
-        final Pose point2Start = poseFactory.of(71.5907, 7.7789, 0);
-        final Pose point2 = poseFactory.of(71.1314, 135.5795, 90);
-        final Pose point3Start = poseFactory.of(71.1314, 135.5795, 90);
-        final Pose point3 = poseFactory.of(85.0401, 135.1848, 180);
-        final Pose point4Start = poseFactory.of(85.0401, 135.1848, 180);
-        final Pose point4 = poseFactory.of(136.8491, 39.5246, 180);
+        
 
-        //Pose List
-        // Initialize and populate poseList
-        List<Pose> poseList = new ArrayList<>(List.of(
-            start,
-            path1,
-            point2Start,
-            point2,
-            point3Start,
-            point3,
-            point4Start,
-            point4
-        ));
+        //BLUE Far Configuration
+        private final Pose start = poseFactory.of(133.0679, 131.8517, 180);
+        private final Pose startToShoot = poseFactory.of(82.7336, 132.2827, 270);
+        private final Pose shootToIntermediateStart = poseFactory.of(82.7336, 132.2827, 180);
+        private final Pose shootToIntermediate = poseFactory.of(120.9284, 105.3088, 270);
+        private final Pose intermediateToParkStart = poseFactory.of(120.9284, 105.3088, 270);
+        private final Pose intermediateToPark = poseFactory.of(132.6678, 34.5409, 270);
+
+        //BLUE Close Configuration
+        private final Pose start = poseFactory.of(140.7956, 75.8782, 180);
+        private final Pose startToIntermediate = poseFactory.of(81.4804, 17.4118, 90);
+        private final Pose intermediateToShootStart = poseFactory.of(81.4804, 17.4118, 90);
+        private final Pose intermediateToShoot = poseFactory.of(82.1132, 8.6565, 90);
+        private final Pose shootToIntermediateStart = poseFactory.of(82.1132, 8.6565, 90);
+        private final Pose shootToIntermediate = poseFactory.of(83.3868, 33.4922, 90);
+        private final Pose intermediateToPark = poseFactory.of(135.541, 35.4472, -177.8533);
+
+        
 
         //For loop to concatenate all objects
-        for (int i = 0; i < poseList.size() - 1; i++) {
-            route.add(Paths.line(poseList.get(i), poseList.get(i + 1)).tangent());
+        /*
+        List<Pose> autonBF = new ArrayList<>(List.of(
+            start, startToShoot, shootToIntermediate, intermediateToParkStart, intermediateToPark
+        ));
+        for (int i = 0; i < autonB1.size() - 1; i++) {
+            route.add(Paths.line(autonBF.get(i), autonBF.get(i + 1)).tangent());
         }
+        */
 
         //Old Method
-        /* 
-        route.add(Paths.line(start, path1).tangent());
-        route.add(Paths.line(path1, point2Start).tangent());
-        route.add(Paths.line(point2Start, point2).tangent());
-        route.add(Paths.line(point2, point3Start).tangent());
-        route.add(Paths.line(point3Start, point3).tangent());
-        route.add(Paths.line(point3, point4Start).tangent());
-        route.add(Paths.line(point4Start, point4).tangent());
-        */
+        //Go to shoot position
+        route.add(Paths.line(start, startToShoot).tangent());
+        //Shoot here
+
+        //Going to Park
+        route.add(Paths.line(startToShoot, shootToIntermediateStart).tangent());
+        route.add(Paths.line(shootToIntermediate, intermediateToParkStart).tangent());
+        route.add(Paths.line(intermediateToParkStart, intermediateToPark).tangent());
 
 
         // Set the robot's starting pose on the follower
@@ -169,6 +171,7 @@ public class PedroAuto extends OpMode {
             turretShoot.setPower(1); //Choose between 1 or -1 based
         }
     }
+
 
     /**
      * Called once when path {@code index} (0-based) finishes. Put mechanism

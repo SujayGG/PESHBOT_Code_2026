@@ -212,7 +212,7 @@ public class MecanumDrive {
     public void outputTelemetry(Telemetry telemetry) {
         telemetry.addData("--- Drive ---", "");
         telemetry.addData("Heading (deg)", "%.1f", getHeadingDegrees());
-        telemetry.addData("FL / FR ticks", "%d / %d", frontLeft.getCurrentPosition(), frontRight.getCurrentPosition());
-        telemetry.addData("BL / BR ticks", "%d / %d", backLeft.getCurrentPosition(), backRight.getCurrentPosition());
+        telemetry.addData("FL / FR ticks (FR=right pod)", "%d / %d", frontLeft.getCurrentPosition(), frontRight.getCurrentPosition());
+        telemetry.addData("BL / BR ticks (BL=strafe pod, BR=left pod)", "%d / %d", backLeft.getCurrentPosition(), backRight.getCurrentPosition());
     }
 }

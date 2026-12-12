@@ -160,6 +160,7 @@ public class PedroAuto extends OpMode {
         }
     }
 
+
     /**
      * Called once when path {@code index} (0-based) finishes. Put mechanism
      * actions here — but keep them non-blocking: start the action and return.

@@ -76,16 +76,7 @@ public class Constants {
 
     // PINPOINT — values below are PLACEHOLDERS, not measurements. Replace with
     // Pinpoint Tuner output.
-    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
-        c.name.set("pinpoint");  // must match the robot configuration
-        c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        c.xPodOffset.set(0.0);
-        c.yPodOffset.set(0.0);
-        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-        c.globalDistanceUnit.set(DistanceUnit.INCH);
-        c.offsetUnits.set(DistanceUnit.INCH);
-    });
+
 
     // THREE_WHEEL_IMU — from the Three Wheel + IMU Tuner (2026-10-06).
     //
@@ -104,26 +95,24 @@ public class Constants {
     //   2. import what it uses: Encoder, RevHubIMU (com.pedropathing.revhub.
     //      localizers) and RevHubOrientationOnRobot (com.qualcomm.hardware.rev)
     //      — Alt+Enter on each red name.
-    public static ThreeWheelIMUConfig threeWheelIMUConfig = new ThreeWheelIMUConfig(c -> {
-        // Pods plug into the drive motors' encoder ports (Control Hub):
-        // port 0 frontRight, 1 backRight, 2 frontLeft, 3 backLeft.
-        c.leftEncoderName.set("backRight");    // left pod, port 1
-        c.rightEncoderName.set("frontRight");  // right pod, port 0
-        c.strafeEncoderName.set("backLeft");   // middle pod, port 3
+    public static ThreeWheelIMUConfig localizerConfig = new ThreeWheelIMUConfig(c -> {
+        c.leftEncoderName.set("backRight");
+        c.rightEncoderName.set("frontRight");
+        c.strafeEncoderName.set("backLeft");
         c.imuName.set("imu");
         c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
                 RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
+                RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD
         )));
-        c.leftPodY.set(0.7525681550863769);
-        c.rightPodY.set(-1.065799225041247);
-        c.strafePodX.set(2.3432569331541473E-4);
-        c.forwardTicksToInches.set(0.0018256853956331923);
-        c.strafeTicksToInches.set(5.664955852681442);
-        c.turnTicksToRadians.set(0.0014723117533340837);
+        c.leftPodY.set(-5.001498607801233E7);
+        c.rightPodY.set(-24493.137158673966);
+        c.strafePodX.set(0.0);
+        c.forwardTicksToInches.set(76947.45976105731);
+        c.strafeTicksToInches.set(1.3383488908120427);
+        c.turnTicksToRadians.set(42509.07169368525);
         c.leftEncoderDirection.set(Encoder.FORWARD);
         c.rightEncoderDirection.set(Encoder.FORWARD);
-        c.strafeEncoderDirection.set(Encoder.FORWARD);
+        c.strafeEncoderDirection.set(Encoder.REVERSE);
     });
 
     // ------------------------------------------------------------------------

@@ -28,8 +28,8 @@ public class PedroAuto extends OpMode {
     private List<Path> route;
     private int current = 0;
     private boolean finished = false;
-    private DcMotorEx outTakeSpin;
-    private DcMotorEx outTakeMotor;
+    private DcMotorEx turretTurn;
+    private DcMotorEx turretShoot;
 
     // Define your robot's starting position using the API
     private final Pose start = PoseFactory.degrees().of(56.8132, 15.7256, 90);
@@ -39,17 +39,17 @@ public class PedroAuto extends OpMode {
 
 
         /*Initialize spin and outtake motor*/
-        outTakeSpin = hardwareMap.get(DcMotorEx.class, "outTakeSpin");
-        outTakeSpin.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        outTakeSpin.setTargetPosition(0);
-        outTakeSpin.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        outTakeSpin.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        turretTurn = hardwareMap.get(DcMotorEx.class, "turretTurn");
+        turretTurn.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turretTurn.setTargetPosition(0);
+        turretTurn.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        turretTurn.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        outTakeMotor = hardwareMap.get(DcMotorEx.class, "outTakeMotor");
-        outTakeMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turretShoot = hardwareMap.get(DcMotorEx.class, "turretShoot");
+        turretShoot.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         // Shooter is a flywheel: run on raw power. (RUN_TO_POSITION with target 0 would never spin it.)
-        outTakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        outTakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        turretShoot.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        turretShoot.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
         follower = Constants.create(hardwareMap);
@@ -138,10 +138,10 @@ public class PedroAuto extends OpMode {
         telemetry.addData("Robot speed (in/s)", "%.1f (vx %.1f, vy %.1f)",
                 Math.hypot(vel.vx, vel.vy), vel.vx, vel.vy);
         telemetry.addData("Distance to end (in)", "%.1f", follower.distanceToEndpoint());
-        telemetry.addData("Spin (outTakeSpin)", "pos %d -> target %d | %.0f ticks/s",
-                outTakeSpin.getCurrentPosition(), outTakeSpin.getTargetPosition(), outTakeSpin.getVelocity());
-        telemetry.addData("Shooter (outTakeMotor)", "pwr %.2f | pos %d | %.0f ticks/s",
-                outTakeMotor.getPower(), outTakeMotor.getCurrentPosition(), outTakeMotor.getVelocity());
+        telemetry.addData("Spin (turretTurn)", "pos %d -> target %d | %.0f ticks/s",
+                turretTurn.getCurrentPosition(), turretTurn.getTargetPosition(), turretTurn.getVelocity());
+        telemetry.addData("Shooter (turretShoot)", "pwr %.2f | pos %d | %.0f ticks/s",
+                turretShoot.getPower(), turretShoot.getCurrentPosition(), turretShoot.getVelocity());
         telemetry.update();
     }
 
@@ -156,17 +156,17 @@ public class PedroAuto extends OpMode {
         final double spinTicksPerDegree = (ticksSpinOutTake * spinGearRatio);
 
         int ticksRequired = (int)Math.round(angle * spinTicksPerDegree);
-        outTakeSpin.setTargetPosition(ticksRequired);
-        outTakeSpin.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        outTakeSpin.setPower(power);
+        turretTurn.setTargetPosition(ticksRequired);
+        turretTurn.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        turretTurn.setPower(power);
     }
 
     public void outTake(boolean state){
         if(state == false){
-            outTakeMotor.setPower(0);
+            turretShoot.setPower(0);
         }
         else{
-            outTakeMotor.setPower(1); //Choose between 1 or -1 based
+            turretShoot.setPower(1); //Choose between 1 or -1 based
         }
     }
 

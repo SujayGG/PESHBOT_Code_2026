@@ -173,8 +173,9 @@ public class PedroTele extends LinearOpMode {
                 shootPower = 1.0;
             }
 
+            double baseLineSpeed = 50.0 / 100.0;
             if (turret != null) {
-                turret.setShooterPower(shootPower);
+                turret.setShooterPower(Math.clamp(0.0, 0.5, shootPower) + baseLineSpeed);
             }
 
             // ----------------------------------------------------------------
